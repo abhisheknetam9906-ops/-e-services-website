@@ -1,100 +1,150 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087b50">
-<title>e-SERVICES | Owner Dashboard</title>
+<title>e-SERVICES | Digital Services</title>
 <style>
+:root{--green:#087b50;--dark:#07583d;--mint:#e9f7ef;--ink:#18372b;--muted:#718078;--line:#e5eee8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f7f5;color:#19372b}
-header{background:linear-gradient(120deg,#075d40,#0c9662);color:white;padding:25px 20px;border-radius:0 0 24px 24px}
-.brand{font-size:26px;font-weight:800;letter-spacing:1px}
-.tag{font-size:11px;letter-spacing:3px;margin-top:6px;color:#d4f5e5}
-.container{max-width:1100px;margin:auto;padding:20px}
-.welcome{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 22px}
-.welcome h2{font-size:23px}
-.welcome p{color:#7b8981;font-size:13px;margin-top:6px}
-.owner{background:#e1f5e9;color:#087b50;padding:9px 13px;border-radius:30px;font-size:12px;font-weight:bold}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.card{background:white;padding:18px;border-radius:17px;box-shadow:0 5px 20px #173b1510;border:1px solid #edf2ee}
-.card small{color:#839087;font-size:12px}
-.card h2{font-size:27px;color:#087b50;margin-top:12px}
-.section{margin-top:27px}
-.section-title{font-size:18px;margin-bottom:14px}
-.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.item{background:white;border:1px solid #e8efe9;border-radius:16px;padding:17px;transition:.2s}
-.item:active{transform:scale(.97)}
-.item .emoji{font-size:27px}
-.item h3{font-size:14px;margin-top:12px}
-.item p{font-size:11px;color:#839087;margin-top:6px;line-height:1.5}
-.services{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.service{background:white;padding:15px;border-radius:13px;border:1px solid #e8efe9;font-size:13px}
-.service span{display:block;font-size:23px;margin-bottom:8px}
-.note{background:#e5f5eb;padding:17px;border-radius:15px;color:#176342;font-size:13px;line-height:1.6}
-footer{text-align:center;padding:25px;color:#8b9990;font-size:11px}
-@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.menu{grid-template-columns:repeat(4,1fr)}.services{grid-template-columns:repeat(4,1fr)}}
+body{font-family:Arial,Helvetica,sans-serif;background:#f6faf7;color:var(--ink);line-height:1.5}
+header{background:linear-gradient(120deg,#064f38,#0b9862);color:#fff;padding:18px 5%;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff22;border-radius:50%;right:-70px;top:-150px}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1}
+.brand{font-size:25px;font-weight:900;letter-spacing:1px}.brand span{color:#b9f3d2}
+.nav small{display:block;font-size:10px;letter-spacing:2.5px;color:#d5f5e4}
+.nav a{color:white;text-decoration:none;border:1px solid #ffffff70;border-radius:24px;padding:9px 15px;font-size:13px}
+.hero{max-width:1180px;margin:30px auto 0;padding:12px 0 34px;position:relative;z-index:1}
+.hero h1{font-size:clamp(27px,5vw,44px);line-height:1.15;max-width:680px;margin-bottom:12px}
+.hero p{color:#d8f4e5;max-width:600px;font-size:15px}
+.search-wrap{max-width:1180px;margin:-22px auto 0;padding:0 5%;position:relative;z-index:2}
+.search{background:white;padding:10px;border-radius:16px;box-shadow:0 10px 30px #153d2517;display:flex;gap:10px;border:1px solid var(--line)}
+.search input{border:0;outline:0;flex:1;min-width:0;padding:9px;font-size:15px}
+.search button,.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:11px 17px;font-weight:700;cursor:pointer}
+main{max-width:1180px;margin:auto;padding:27px 5% 55px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
+.quick div{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-size:12px;color:var(--muted)}
+.quick b{display:block;color:var(--green);font-size:14px;margin-bottom:3px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:27px 0 15px}
+.section-head h2{font-size:21px}.section-head p{font-size:12px;color:var(--muted)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 13px}
+.filter{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#476055;border-radius:30px;padding:8px 14px;font-size:12px;cursor:pointer}
+.filter.active{background:var(--green);border-color:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.service{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #183b2510;transition:.2s}
+.service:hover{transform:translateY(-3px);box-shadow:0 10px 24px #183b2517}
+.visual{height:116px;background:linear-gradient(135deg,#e8f7ee,#d8f0e2);display:flex;align-items:center;justify-content:center;position:relative}
+.visual .emoji{font-size:53px;filter:drop-shadow(0 5px 4px #1a573522)}
+.visual:after{content:"";position:absolute;width:84px;height:84px;border:1px solid #087b5020;border-radius:50%}
+.service-body{padding:13px}
+.service h3{font-size:14px;margin-bottom:3px}.service p{font-size:11px;color:var(--muted);min-height:32px}
+.service button{margin-top:11px;width:100%;padding:9px;border:0;border-radius:9px;background:var(--mint);color:var(--green);font-weight:700;cursor:pointer}
+.empty{display:none;text-align:center;padding:30px;color:var(--muted)}
+.info{margin-top:30px;background:#eaf7ef;border:1px solid #d8eee0;border-radius:17px;padding:18px;color:#245c41;font-size:13px}
+footer{text-align:center;padding:24px;color:#829188;font-size:11px;border-top:1px solid var(--line)}
+.modal{display:none;position:fixed;inset:0;background:#10291dcc;z-index:10;padding:18px;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.dialog{background:white;border-radius:18px;padding:22px;width:min(100%,430px);max-height:90vh;overflow:auto}
+.dialog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.dialog-top h2{font-size:19px}.close{border:0;background:#edf4ef;border-radius:50%;width:32px;height:32px;font-size:20px;cursor:pointer}
+.dialog p{font-size:13px;color:var(--muted);margin-bottom:14px}
+.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #dce8df;border-radius:10px;padding:11px;font:inherit;font-size:14px;outline-color:var(--green)}
+.field textarea{min-height:75px;resize:vertical}
+.dialog .primary{width:100%;margin-top:8px}
+.disclaimer{font-size:10px!important;margin-top:12px!important}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){header{padding:16px 5%}.nav{align-items:flex-start}.brand{font-size:22px}.nav a{font-size:11px;padding:8px 11px}.hero{margin-top:25px;padding-bottom:29px}.hero p{font-size:13px}.quick{gap:7px}.quick div{padding:11px 5px;font-size:10px}.quick b{font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.visual{height:100px}.visual .emoji{font-size:45px}.service-body{padding:11px}.service h3{font-size:13px}.service p{font-size:10px}.section-head h2{font-size:18px}}
 </style>
 </head>
 <body>
 <header>
-<div class="brand">e-SERVICES</div>
-<div class="tag">DIGITAL SERVICE PLATFORM</div>
+  <div class="nav">
+    <div><div class="brand">e-<span>SERVICES</span></div><small>DIGITAL SERVICE PLATFORM</small></div>
+    <a href="#services">सभी सेवाएं / Services</a>
+  </div>
+  <div class="hero">
+    <h1>आपकी सभी डिजिटल सेवाएं, अब एक ही जगह।</h1>
+    <p>सरकारी और डिजिटल सेवाओं के लिए आसान ऑनलाइन अनुरोध करें। अपनी जरूरत की सेवा चुनें और आवेदन शुरू करें।</p>
+  </div>
 </header>
-
-<main class="container">
-<div class="welcome">
-<div>
-<h2>Welcome, Owner 👋</h2>
-<p>आपके बिजनेस का अपना कंट्रोल सेंटर</p>
+<div class="search-wrap">
+  <div class="search"><input id="search" type="search" placeholder="Search service / सेवा खोजें..." aria-label="Search services"><button onclick="filterServices()">खोजें</button></div>
 </div>
-<div class="owner">👑 OWNER</div>
-</div>
-
-<div class="stats">
-<div class="card"><small>कुल ऑर्डर</small><h2>0</h2></div>
-<div class="card"><small>रिटेलर्स</small><h2>0</h2></div>
-<div class="card"><small>सर्विसेज</small><h2>8</h2></div>
-<div class="card"><small>कुल कमाई</small><h2>₹0</h2></div>
-</div>
-
-<section class="section">
-<h2 class="section-title">⚙️ Business Management</h2>
-<div class="menu">
-<div class="item"><div class="emoji">🛍️</div><h3>Services</h3><p>सभी सर्विस मैनेज करें</p></div>
-<div class="item"><div class="emoji">📦</div><h3>Orders</h3><p>सभी ऑर्डर देखें</p></div>
-<div class="item"><div class="emoji">👥</div><h3>Retailers</h3><p>रिटेलर अकाउंट मैनेज करें</p></div>
-<div class="item"><div class="emoji">💰</div><h3>Commission</h3><p>मार्जिन और कमीशन</p></div>
-<div class="item"><div class="emoji">📊</div><h3>Reports</h3><p>बिजनेस रिपोर्ट देखें</p></div>
-<div class="item"><div class="emoji">🔌</div><h3>API Providers</h3><p>सर्विस प्रोवाइडर कनेक्शन</p></div>
-<div class="item"><div class="emoji">⚙️</div><h3>Settings</h3><p>वेबसाइट सेटिंग्स</p></div>
-<div class="item"><div class="emoji">🔐</div><h3>Security</h3><p>अकाउंट सुरक्षा</p></div>
-</div>
-</section>
-
-<section class="section">
-<h2 class="section-title">📱 Our Digital Services</h2>
-<div class="services">
-<div class="service"><span>📲</span>Mobile Recharge</div>
-<div class="service"><span>💡</span>Electricity Bill</div>
-<div class="service"><span>🪪</span>PAN Card</div>
-<div class="service"><span>📺</span>DTH Recharge</div>
-<div class="service"><span>🏦</span>AEPS Banking</div>
-<div class="service"><span>💳</span>BBPS Payment</div>
-<div class="service"><span>📄</span>Government Certificates</div>
-<div class="service"><span>🌐</span>Other Services</div>
-</div>
-</section>
-
-<section class="section">
-<div class="note">
-<strong>🟢 Dashboard Preview</strong><br>
-आपका Owner Dashboard इंटरफेस तैयार है। अभी यह शुरुआती डिजाइन है। Login, database, live orders, payments और provider APIs को आगे जोड़ेंगे।
-</div>
-</section>
+<main>
+  <div class="quick">
+    <div><b>आसान प्रक्रिया</b>Easy application</div>
+    <div><b>एक ही पोर्टल</b>Multiple services</div>
+    <div><b>अनुरोध की जानकारी</b>Request support</div>
+  </div>
+  <section id="services">
+    <div class="section-head"><div><h2>हमारी सेवाएं</h2><p>Our Digital Services</p></div><p id="count">सभी सेवाएं</p></div>
+    <div class="filters">
+      <button class="filter active" data-category="all">सभी / All</button>
+      <button class="filter" data-category="identity">ID & Documents</button>
+      <button class="filter" data-category="government">Government</button>
+      <button class="filter" data-category="bill">Recharge & Bills</button>
+      <button class="filter" data-category="banking">Banking</button>
+      <button class="filter" data-category="business">Business</button>
+    </div>
+    <div class="grid" id="grid">
+      <article class="service" data-category="bill" data-name="mobile recharge मोबाइल रिचार्ज"><div class="visual"><span class="emoji">📱</span></div><div class="service-body"><h3>Mobile Recharge</h3><p>मोबाइल रिचार्ज सेवा</p><button onclick="openForm('Mobile Recharge')">Apply Now</button></div></article>
+      <article class="service" data-category="bill" data-name="electricity bill बिजली बिल"><div class="visual"><span class="emoji">💡</span></div><div class="service-body"><h3>Electricity Bill</h3><p>बिजली बिल भुगतान अनुरोध</p><button onclick="openForm('Electricity Bill')">Apply Now</button></div></article>
+      <article class="service" data-category="identity" data-name="pan card पैन कार्ड"><div class="visual"><span class="emoji">🪪</span></div><div class="service-body"><h3>PAN Card</h3><p>नया PAN और संबंधित सहायता</p><button onclick="openForm('PAN Card')">Apply Now</button></div></article>
+      <article class="service" data-category="bill" data-name="dth recharge डीटीएच"><div class="visual"><span class="emoji">📺</span></div><div class="service-body"><h3>DTH Recharge</h3><p>टीवी और DTH रिचार्ज</p><button onclick="openForm('DTH Recharge')">Apply Now</button></div></article>
+      <article class="service" data-category="banking" data-name="aeps banking बैंकिंग"><div class="visual"><span class="emoji">🏦</span></div><div class="service-body"><h3>AEPS / Banking</h3><p>अधिकृत बैंकिंग सेवा अनुरोध</p><button onclick="openForm('AEPS / Banking')">Apply Now</button></div></article>
+      <article class="service" data-category="bill" data-name="bbps bill payment बिल"><div class="visual"><span class="emoji">🧾</span></div><div class="service-body"><h3>BBPS Bill Payment</h3><p>बिल भुगतान सेवा अनुरोध</p><button onclick="openForm('BBPS Bill Payment')">Apply Now</button></div></article>
+      <article class="service" data-category="identity" data-name="voter id वोटर कार्ड"><div class="visual"><span class="emoji">🗳️</span></div><div class="service-body"><h3>Voter ID</h3><p>वोटर कार्ड संबंधित सहायता</p><button onclick="openForm('Voter ID')">Apply Now</button></div></article>
+      <article class="service" data-category="identity" data-name="aadhaar आधार"><div class="visual"><span class="emoji">🪪</span></div><div class="service-body"><h3>Aadhaar Services</h3><p>आधार से जुड़ी जानकारी व सहायता</p><button onclick="openForm('Aadhaar Services')">Apply Now</button></div></article>
+      <article class="service" data-category="government" data-name="ration card राशन कार्ड"><div class="visual"><span class="emoji">📇</span></div><div class="service-body"><h3>Ration Card</h3><p>राशन कार्ड संबंधित सहायता</p><button onclick="openForm('Ration Card')">Apply Now</button></div></article>
+      <article class="service" data-category="government" data-name="government certificates सरकारी प्रमाण पत्र"><div class="visual"><span class="emoji">📄</span></div><div class="service-body"><h3>Government Certificates</h3><p>सरकारी प्रमाण पत्र आवेदन सहायता</p><button onclick="openForm('Government Certificates')">Apply Now</button></div></article>
+      <article class="service" data-category="government" data-name="ayushman आयुष्मान"><div class="visual"><span class="emoji">🏥</span></div><div class="service-body"><h3>Ayushman Services</h3><p>आयुष्मान योजना संबंधी सहायता</p><button onclick="openForm('Ayushman Services')">Apply Now</button></div></article>
+      <article class="service" data-category="government" data-name="e shram ई श्रम"><div class="visual"><span class="emoji">👷</span></div><div class="service-body"><h3>e-Shram</h3><p>ई-श्रम कार्ड संबंधी सहायता</p><button onclick="openForm('e-Shram')">Apply Now</button></div></article>
+      <article class="service" data-category="business" data-name="udyam उद्यम"><div class="visual"><span class="emoji">🏭</span></div><div class="service-body"><h3>Udyam Registration</h3><p>MSME पंजीकरण सहायता</p><button onclick="openForm('Udyam Registration')">Apply Now</button></div></article>
+      <article class="service" data-category="business" data-name="gst जीएसटी"><div class="visual"><span class="emoji">📊</span></div><div class="service-body"><h3>GST Services</h3><p>GST संबंधित सहायता</p><button onclick="openForm('GST Services')">Apply Now</button></div></article>
+      <article class="service" data-category="government" data-name="farmer services किसान"><div class="visual"><span class="emoji">🌾</span></div><div class="service-body"><h3>Farmer Services</h3><p>किसान योजनाओं की सहायता</p><button onclick="openForm('Farmer Services')">Apply Now</button></div></article>
+      <article class="service" data-category="government" data-name="vehicle services वाहन"><div class="visual"><span class="emoji">🚗</span></div><div class="service-body"><h3>Vehicle Services</h3><p>वाहन दस्तावेज़ संबंधी सहायता</p><button onclick="openForm('Vehicle Services')">Apply Now</button></div></article>
+      <article class="service" data-category="identity" data-name="abha health id"><div class="visual"><span class="emoji">🩺</span></div><div class="service-body"><h3>ABHA Health ID</h3><p>ABHA ID संबंधी सहायता</p><button onclick="openForm('ABHA Health ID')">Apply Now</button></div></article>
+      <article class="service" data-category="government" data-name="samagra family id"><div class="visual"><span class="emoji">👨‍👩‍👧‍👦</span></div><div class="service-body"><h3>Family / Samagra ID</h3><p>परिवार पहचान संबंधी सहायता</p><button onclick="openForm('Family / Samagra ID')">Apply Now</button></div></article>
+      <article class="service" data-category="government" data-name="rtps pdf certificate"><div class="visual"><span class="emoji">📑</span></div><div class="service-body"><h3>RTPS / PDF Services</h3><p>RTPS और PDF सहायता</p><button onclick="openForm('RTPS / PDF Services')">Apply Now</button></div></article>
+      <article class="service" data-category="business" data-name="ifsc pincode verify"><div class="visual"><span class="emoji">🔎</span></div><div class="service-body"><h3>IFSC / Pincode Search</h3><p>IFSC और पिनकोड खोजें</p><button onclick="openForm('IFSC / Pincode Search')">Apply Now</button></div></article>
+    </div>
+    <div class="empty" id="empty">कोई सेवा नहीं मिली। दूसरा नाम खोजें।</div>
+  </section>
+  <div class="info"><b>महत्वपूर्ण सूचना</b><br>यह पोर्टल सेवा अनुरोध दर्ज करने के लिए है। वास्तविक आवेदन, भुगतान या सरकारी सेवा तभी पूरी होगी जब संबंधित अधिकृत सेवा प्रदाता/पार्टनर और सुरक्षित सिस्टम जुड़ेंगे। अपना OTP, UPI PIN, बैंक पासवर्ड या बायोमेट्रिक जानकारी इस फॉर्म में न दें।</div>
 </main>
+<footer>© 2026 e-SERVICES · Digital Services Portal</footer>
 
-<footer>© 2026 e-SERVICES · All Rights Reserved</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="dialog">
+    <div class="dialog-top"><h2 id="formTitle">Service Request</h2><button class="close" onclick="closeForm()" aria-label="Close">×</button></div>
+    <p>अपनी जानकारी भरें। यह अभी केवल फॉर्म का स्थानीय डेमो है; अनुरोध सर्वर पर सेव नहीं होगा।</p>
+    <form id="requestForm">
+      <div class="field"><label for="serviceName">Selected Service</label><input id="serviceName" readonly></div>
+      <div class="field"><label for="customerName">आपका नाम / Your Name</label><input id="customerName" required maxlength="80" placeholder="अपना नाम लिखें"></div>
+      <div class="field"><label for="mobile">मोबाइल नंबर / Mobile Number</label><input id="mobile" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"></div>
+      <div class="field"><label for="details">जरूरी जानकारी / Details (optional)</label><textarea id="details" maxlength="500" placeholder="अपनी जरूरत बताएं"></textarea></div>
+      <button class="primary" type="submit">Request Submit</button>
+    </form>
+    <p class="disclaimer">कृपया OTP, पासवर्ड, UPI PIN या आधार बायोमेट्रिक जानकारी न लिखें।</p>
+  </div>
+</div>
+<script>
+let activeCategory='all';
+const cards=[...document.querySelectorAll('.service')];
+function filterServices(){
+ const q=document.getElementById('search').value.trim().toLowerCase();let visible=0;
+ cards.forEach(card=>{const matchCat=activeCategory==='all'||card.dataset.category===activeCategory;const matchText=!q||card.dataset.name.includes(q)||card.innerText.toLowerCase().includes(q);card.style.display=matchCat&&matchText?'':'none';if(matchCat&&matchText)visible++;});
+ document.getElementById('empty').style.display=visible?'none':'block';
+ document.getElementById('count').textContent=visible+' सेवाएं';
+}
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');btn.classList.add('active');activeCategory=btn.dataset.category;filterServices();}));
+document.getElementById('search').addEventListener('input',filterServices);
+function openForm(service){document.getElementById('serviceName').value=service;document.getElementById('formTitle').textContent=service+' Request';document.getElementById('modal').classList.add('show');}
+function closeForm(){document.getElementById('modal').classList.remove('show');}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeForm();});
+document.getElementById('requestForm').addEventListener('submit',e=>{e.preventDefault();alert('यह केवल फ्रंटएंड डेमो है। अभी अनुरोध सेव नहीं हुआ है। अगला चरण: सुरक्षित लॉगिन और डेटाबेस कनेक्शन।');closeForm();});
+</script>
 </body>
 </html>
